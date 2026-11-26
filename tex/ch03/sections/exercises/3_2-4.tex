@@ -1,9 +1,9 @@
 % Exercise 3.2-4
-If $f(n) = \ceil{\lg{n}}!$ is polynomially bounded, we have $f(n) = O(n^k)$ for some 
-constant $k$, i.e., there exist positive constants $c$, $n_0$, $k$ s.t. 
-$0 \leq \ceil{\lg{n}}! \leq cn^k$ for any $n \geq n_0$. Now, if we let $m = \ceil{\lg{n}}$,
-we have
-\begin{equation} \label{eq3_2-4_i}
+Suppose $f(n) = \ceil{\lg{n}}!$ is polynomially bounded, so that we have 
+$f(n) = O(n^k)$ for some constant $k$, i.e., there exist positive constants 
+$c$, $n_0$, $k$ s.t. $0 \leq \ceil{\lg{n}}! \leq cn^k$ for any $n \geq n_0$. 
+Now, if we let $m = \ceil{\lg{n}}$, we have
+\begin{equation}
     \begin{aligned}
         m - 1 &< \lg{n} &&\leq m \\
         \Leftrightarrow 2^{m - 1} &< 2^{\lg{n}} &&\leq 2^m \\
@@ -18,21 +18,28 @@ From Stirling's approximation, we have
     m! = \sqrt{2\pi m} {\biggl(\frac{m}{e}\biggr)}^{m}
         \Biggl(1 + \Theta\Biggl(\frac{1}{m}\Biggr)\Biggr),
 \]
-which, since it has a factor $m^m$, must grow more quickly than ${(2^k)}^m$ for $m > 2^k$,
-so that we may conclude that $f(n) \neq O(n^k)$ for any such constant $k$, i.e., 
-$\ceil{\lg{n}}!$ is not polynomially bounded.
+which, since it has a factor $m^m$, must grow more quickly than ${(2^k)}^m$ 
+for $m > 2^k$, so that we have a contradiction and must conclude that 
+$f(n) \neq O(n^k)$ for any such constant $k$, i.e., $\ceil{\lg{n}}!$ is not 
+polynomially bounded.
 
-Now, if we apply the function $\lg{n}$ to all terms in our equation~\eqref{eq3_2-4_i},
+Then, for $\ceil{\lg{\lg{n}}}!$, let $m = \ceil{\lg{\lg{n}}}$. Now, we have
+$m! \leq m^m$, and thus by taking base-2 logarithms of the right-hand-side,
 we have
+\[
+    \lg{m!} \leq m \lg{m} = \ceil{\lg{\lg{n}}}\lg{(\ceil{\lg{\lg{n}}})}.
+\]
+
+Now, for sufficiently large $n$, we have
+\[
+    \ceil{\lg{\lg{n}}}\lg{(\ceil{\lg{\lg{n}}})} \leq 1 \cdot \lg{n},
+\]
+so that
 \begin{equation*}
-    \begin{aligned}
-        \lg{\biggl(c{(2^k)}^{m - 1}\biggr)} &< \lg{cn^k} 
-            &&\leq \lg{\biggl(c{(2^k)}^m\biggr)} \\
-        \Leftrightarrow \lg{c} + \lg{\biggl({(2^k)}^{m - 1}\biggr)} &< \lg{c} + \lg{n^k} 
-            &&\leq \lg{c} + \lg{\biggl(c{(2^k)}^m\biggr)} \\
-        \Leftrightarrow (m - 1)\lg{2^k} &< \lg{n^k} &&\leq m\lg{2^k} \\
-        \Leftrightarrow k(m - 1)\lg{2} &< k\lg{n} &&\leq km\lg{2} \\
-        \Leftrightarrow (m - 1)\lg{2} &< \lg{n} &&\leq m\lg{2},
-    \end{aligned}
+    \begin{split}
+        2^{\lg{m!}} &\leq 2^{\lg{n}} \\
+        \Leftrightarrow m! &\leq n \\
+        \Leftrightarrow \ceil{\lg{\lg{n}}}! &\leq n,
+    \end{split}
 \end{equation*}
-which is valid for all $n \geq 1$, since that implies $\lg{n} \geq 0$.
+so that $\ceil{\lg{\lg{n}}}! = O(n)$ and is therefore polynomially bounded.
