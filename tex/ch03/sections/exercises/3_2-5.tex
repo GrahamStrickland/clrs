@@ -1,0 +1,33 @@
+% Exercise 3.2-5
+We have
+\[
+    \lg^*{n} = \min{\lbrace i \geq 0 : \lg^{(i)}{n} \leq 1 \rbrace},
+\]
+so that
+\[
+    \lg{(\lg^*{n})} = \lg{(\min{\lbrace i \geq 0 : \lg^{(i)}{n} \leq 1 \rbrace})}
+\]
+and
+\begin{equation*}
+    \begin{split}
+        \lg^*{(\lg{n})} &= \min{\lbrace i \geq 0 : \lg^{(i)}{(\lg{n})} \leq 1 \rbrace} \\
+                        &= \min{\lbrace i \geq 0 : \lg^{(i+1)}{n} \leq 1 \rbrace}.
+    \end{split}
+\end{equation*}
+We can see that $\lg^*{(\lg{n})}$ is asymptotically larger than $\lg{(\lg^*{n})}$ by 
+considering the cases $65536$ and $2^{65536}$, where we have
+\[
+    \lg^*{(\lg{65536})} = 3,
+\]
+since $\lg{\lg{\lg{\lg{65536}}}} \lg^{(3)}{\lg{65536}} = 1$, whereas
+\[
+    \lg{(\lg^*{65536})} = \lg{4} = 2,
+\]
+while
+\[
+    \lg^*{(\lg{2^{65536}})} = 4,
+\]
+since $\lg{\lg{\lg{\lg{\lg{2^{65536}}}}}} \lg^{(4)}{\lg{2^{65536}}} = 1$, whereas
+\[
+    \lg{(\lg^*{2^{65536}})} = \lg{5} \approx 2.321928094887362.
+\]
